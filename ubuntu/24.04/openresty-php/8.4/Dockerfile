@@ -37,6 +37,7 @@ RUN set -eux \
 && set -o pipefail \
 && export DEBIAN_FRONTEND=noninteractive \
 \
+&& echo "用途: 生产环境 OS: Ubuntu 24.04 arch: x86_64 timezone: ${TZ} vCPU: 4 memory: 8G OpenResty: ${OPENRESTY_VERSION} PHP: ${PHP_VERSION}" \
 && free -m            \
 \
 && apt -y update            \
