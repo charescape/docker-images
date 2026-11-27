@@ -11,12 +11,13 @@ ENV FLV_VERSION="1.2.15"
 ENV FLV_HASH="ac963f9802b9ec4cc00f1958526f17c1c17f26489604539138c7758985c797d4"
 ENV PHP_VERSION="8.4.27"
 ENV PHP_HASH="5bafed9994c1a49796b25b5f61c22c9183bfe046b6acc7b363842d03c77f972f"
-# Ubuntu 24.04 dpkg-buildflags 口径；不加 -march，保持镜像可移植。
-# CET（-fcf-protection）与 --enable-opcache-jit 并存，接受 JIT 运行时 CET 风险。
+# 只写 gcc -O2 不会注入的项；不加 -march，保持镜像可移植。
+# gcc 13.3 已默认 stack protector / clash / CET / FORTIFY=3 / -Wformat / PIE / RELRO / NOW。
+# CET 与 --enable-opcache-jit 并存（gcc 默认），接受 JIT 运行时 CET 风险。
 # 不加 -O3 / -flto / -Wl,-Bsymbolic-functions，避免伤及 PHP 扩展与 JIT。
-ENV PHP_CFLAGS="-O2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fstack-protector-strong -fstack-clash-protection -fcf-protection -fpie -Wformat -Werror=format-security -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64"
-ENV PHP_CPPFLAGS="${PHP_CFLAGS} -D_FORTIFY_SOURCE=3"
-ENV PHP_LDFLAGS="-Wl,-O1 -Wl,-z,relro -Wl,-z,now -Wl,-z,pack-relative-relocs -pie"
+ENV PHP_CFLAGS="-O2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -Werror=format-security -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64"
+ENV PHP_CPPFLAGS="${PHP_CFLAGS}"
+ENV PHP_LDFLAGS="-Wl,-O1 -Wl,-z,pack-relative-relocs"
 ENV COMPOSER_VERSION="2.11.1"
 ENV COMPOSER_HASH="6f1b891e1d4927d62740276c540fb490e47689e19e102c49e8da849794882f8c"
 ENV KILL_PROCESS_TIMEOUT=60
