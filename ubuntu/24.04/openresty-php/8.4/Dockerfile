@@ -21,14 +21,12 @@ ENV PHP_HASH="5bafed9994c1a49796b25b5f61c22c9183bfe046b6acc7b363842d03c77f972f"
 #   -fno-omit-frame-pointer          保留栈帧，便于 perf / BPF
 #   -mno-omit-leaf-frame-pointer     叶子函数也保留栈帧
 #   -Werror=format-security          格式化字符串安全问题当错误（gcc 默认只警告）
-#   -D_LARGEFILE_SOURCE              启用大文件相关接口
-#   -D_FILE_OFFSET_BITS=64           off_t 等为 64 位
 # PHP_CPPFLAGS:
 #   与 CFLAGS 相同，无额外宏（-D_FORTIFY_SOURCE=3 由 gcc -O2 注入）
 # PHP_LDFLAGS:
 #   -Wl,-O1                          链接器优化
 #   -Wl,-z,pack-relative-relocs      DT_RELR，压缩相对重定位（gcc 默认不注入）
-ENV PHP_CFLAGS="-O2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -Werror=format-security -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64"
+ENV PHP_CFLAGS="-O2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -Werror=format-security"
 ENV PHP_CPPFLAGS="${PHP_CFLAGS}"
 ENV PHP_LDFLAGS="-Wl,-O1 -Wl,-z,pack-relative-relocs"
 ENV COMPOSER_VERSION="2.11.1"
