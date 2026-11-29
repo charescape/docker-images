@@ -5,8 +5,11 @@ set -euo pipefail
 # Settings from /wwwdata/misc/mariadb12v3.conf (MARIADB_BACKUP_*).
 # --scheduled: heartbeat from cron; HOUR/MINUTE (TZ) may dump; ENABLE off skips.
 # Manual run (no --scheduled) does not check time or ENABLE.
-# --all-databases includes mysql.*; restore only onto the same 12.3 instance.
-# Seeding a 13.3 replica is scripts/mariadb/replica-seed.py in docker-images-docs.
+# --all-databases dumps mysql.* too (accounts, grants, 12.3 system tables).
+# Restore only onto MariaDB 12.3 of the same version. Do not restore onto
+# 13.3 or another major version: mysql.* layout differs and would clobber
+# the target's own system tables. Seed a 13.3 replica with
+# scripts/mariadb/replica-seed.py in docker-images-docs.
 
 scheduled=0
 if [ "${1:-}" = "--scheduled" ]; then
