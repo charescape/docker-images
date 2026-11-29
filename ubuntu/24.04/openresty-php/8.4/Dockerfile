@@ -24,11 +24,11 @@ ENV PHP_HASH="5bafed9994c1a49796b25b5f61c22c9183bfe046b6acc7b363842d03c77f972f"
 # PHP_CPPFLAGS:
 #   与 CFLAGS 相同，无额外宏（-D_FORTIFY_SOURCE=3 由 gcc -O2 注入）
 # OPENRESTY_CFLAGS（--with-cc-opt / --with-luajit-xcflags）：
-#   不加 -O2：nginx auto/cc 与 LuaJIT 各自带优化级别
+#   -O2 与 PHP 相同，显式锁优化级别
 #   栈帧与 -Werror=format-security 与 PHP 相同；不加 -march
 ENV PHP_CFLAGS="-O2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -Werror=format-security"
 ENV PHP_CPPFLAGS="${PHP_CFLAGS}"
-ENV OPENRESTY_CFLAGS="-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -Werror=format-security"
+ENV OPENRESTY_CFLAGS="-O2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -Werror=format-security"
 ENV COMPOSER_VERSION="2.11.1"
 ENV COMPOSER_HASH="6f1b891e1d4927d62740276c540fb490e47689e19e102c49e8da849794882f8c"
 ENV KILL_PROCESS_TIMEOUT=60
