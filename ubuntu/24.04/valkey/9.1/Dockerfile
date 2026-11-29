@@ -12,7 +12,6 @@ ENV PATH="/usr/local/valkey/bin:${PATH}"
 COPY ubuntu/24.04/valkey/9.1/chown-valkey.sh  /etc/my_init.d/
 COPY ubuntu/24.04/valkey/9.1/valkey.conf  /usr/local/src/
 COPY ubuntu/24.04/valkey/9.1/valkey.run  /usr/local/src/
-COPY ubuntu/24.04/valkey/9.1/jemalloc-configure-opts.sh  /usr/local/src/
 
 SHELL ["/bin/bash", "-c"]
 
@@ -56,12 +55,9 @@ libgmock-dev                    \
 \
 \
 && cd /usr/local/src/valkey-${VALKEY_VERSION} \
-&& JEMALLOC_CONFIGURE_OPTS="$(sh /usr/local/src/jemalloc-configure-opts.sh)" \
 && make -j$(nproc --all) BUILD_TLS=yes USE_SYSTEMD=no USE_REDIS_SYMLINKS=no PREFIX=/usr/local/valkey \
-     JEMALLOC_CONFIGURE_OPTS="${JEMALLOC_CONFIGURE_OPTS}" \
 && sleep 3s \
-&& make BUILD_TLS=yes USE_SYSTEMD=no USE_REDIS_SYMLINKS=no PREFIX=/usr/local/valkey \
-     JEMALLOC_CONFIGURE_OPTS="${JEMALLOC_CONFIGURE_OPTS}" install \
+&& make BUILD_TLS=yes USE_SYSTEMD=no USE_REDIS_SYMLINKS=no PREFIX=/usr/local/valkey install \
 \
 \
 && cd /usr/local/src \

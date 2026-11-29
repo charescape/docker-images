@@ -23,12 +23,12 @@ ENV PHP_HASH="5bafed9994c1a49796b25b5f61c22c9183bfe046b6acc7b363842d03c77f972f"
 #   -Werror=format-security          格式化字符串安全问题当错误（gcc 默认只警告）
 # PHP_CPPFLAGS:
 #   与 CFLAGS 相同，无额外宏（-D_FORTIFY_SOURCE=3 由 gcc -O2 注入）
-# PHP_LDFLAGS:
-#   -Wl,-O1                          链接器优化
-#   -Wl,-z,pack-relative-relocs      DT_RELR，压缩相对重定位（gcc 默认不注入）
+# OPENRESTY_CFLAGS（--with-cc-opt / --with-luajit-xcflags）：
+#   不加 -O2：nginx auto/cc 与 LuaJIT 各自带优化级别
+#   栈帧与 -Werror=format-security 与 PHP 相同；不加 -march
 ENV PHP_CFLAGS="-O2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -Werror=format-security"
 ENV PHP_CPPFLAGS="${PHP_CFLAGS}"
-ENV PHP_LDFLAGS="-Wl,-O1 -Wl,-z,pack-relative-relocs"
+ENV OPENRESTY_CFLAGS="-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -Werror=format-security"
 ENV COMPOSER_VERSION="2.11.1"
 ENV COMPOSER_HASH="6f1b891e1d4927d62740276c540fb490e47689e19e102c49e8da849794882f8c"
 ENV KILL_PROCESS_TIMEOUT=60
@@ -136,6 +136,8 @@ libffi-dev                      \
 \
 && cd /usr/local/src/openresty-${OPENRESTY_VERSION} \
 && ./configure --prefix=/usr/local/openresty \
+--with-cc-opt="$OPENRESTY_CFLAGS" \
+--with-luajit-xcflags="$OPENRESTY_CFLAGS" \
 --with-threads \
 --with-file-aio \
 --with-http_ssl_module \
@@ -202,7 +204,7 @@ libffi-dev                      \
 \
 \
 && cd /usr/local/src/php-${PHP_VERSION} \
-&& export CFLAGS="$PHP_CFLAGS" CPPFLAGS="$PHP_CPPFLAGS" LDFLAGS="$PHP_LDFLAGS" \
+&& export CFLAGS="$PHP_CFLAGS" CPPFLAGS="$PHP_CPPFLAGS" \
 && ./configure --prefix=/usr/local/php \
 --enable-option-checking=fatal \
 --with-config-file-path=/usr/local/php/etc \
