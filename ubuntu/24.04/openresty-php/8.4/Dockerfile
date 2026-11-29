@@ -3,14 +3,14 @@ FROM phusion/baseimage:noble-1.0.3
 LABEL maintainer="charescape@outlook.com"
 
 ENV TZ="Asia/Shanghai"
-ENV OPENRESTY_VERSION="1.31.8.1"
-ENV OPENRESTY_HASH="b569c63b420f80a4ac8466f2deffe73ed93ab760026532e039c3658409a997f4"
+ENV OPENRESTY_VERSION="1.31.9.1"
+ENV OPENRESTY_HASH="71d49935bdc186dafc1f4b0a8ba44dba1bf4abc8ca52d4621f2039ec8fdcc95f"
 ENV VTS_VERSION="0.2.7"
 ENV VTS_HASH="0003bfa57da2106367fdc3f87760910c046e7df5545db73c880fc2b80350b14c"
 ENV FLV_VERSION="1.2.15"
 ENV FLV_HASH="ac963f9802b9ec4cc00f1958526f17c1c17f26489604539138c7758985c797d4"
-ENV PHP_VERSION="8.4.27"
-ENV PHP_HASH="5bafed9994c1a49796b25b5f61c22c9183bfe046b6acc7b363842d03c77f972f"
+ENV PHP_VERSION="8.4.28"
+ENV PHP_HASH="deffc88c60fcfb99f683a9f6689e9c91cf41b7cba50bd5f01a232a98c27f2cd4"
 # 只写 gcc -O2 不会注入的项；不加 -march，保持镜像可移植。
 # gcc 13.3 已默认：stack protector / clash / CET / FORTIFY=3 / -Wformat / PIE / RELRO / NOW。
 # CET 与 --enable-opcache-jit 并存（gcc 默认），接受 JIT 运行时 CET 风险。
